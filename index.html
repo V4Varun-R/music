@@ -3,38 +3,60 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My Music</title>
+<title>AVJmusic</title>
+<meta name="description" content="Original songs by AVJmusic. Read about the artist and listen to the music.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main class="layout">
-  <section class="player" aria-label="Now playing">
-    <h1 class="artist">Your Name</h1>
-    <div class="disc" id="disc" aria-hidden="true"><div class="disc-label" id="discLabel"></div></div>
-    <p class="now-title" id="nowTitle">Loading…</p>
-    <p class="now-meta" id="nowMeta"></p>
-    <input type="range" id="seek" min="0" max="100" value="0" step="0.1" aria-label="Seek">
-    <div class="times"><span id="cur">0:00</span><span id="dur">0:00</span></div>
-    <div class="controls">
-      <button id="prev" aria-label="Previous track">Prev</button>
-      <button id="play" class="primary" aria-label="Play">Play</button>
-      <button id="next" aria-label="Next track">Next</button>
-    </div>
-    <div class="fallback" id="fallback" hidden>
-      <p class="fallback-note">Direct playback was blocked by Google Drive. Use this player instead:</p>
-      <iframe id="driveFrame" title="Google Drive audio player" allow="autoplay"></iframe>
+
+<header class="nav">
+  <a class="logo" href="#about" aria-label="AVJmusic home">
+    <svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="2" y="9" width="4" height="12" rx="2"/>
+      <rect x="10" y="3" width="4" height="18" rx="2"/>
+      <rect x="18" y="12" width="4" height="9" rx="2"/>
+    </svg>
+    <span><b>AVJ</b>music</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="#about" class="nav-link">About</a>
+    <a href="#music" class="nav-link">My music</a>
+  </nav>
+</header>
+
+<main>
+  <section id="about" class="about">
+    <div class="about-inner">
+      <div class="about-text">
+        <h1>Original songs, made with care.</h1>
+        <p class="lead">Hi, I'm the artist behind AVJmusic. I write, produce and record my own songs, and this is where I share them.</p>
+        <p>Add a few lines here about your story: when you started making music, the languages and styles you work in, and what inspires you. Keep it short and personal, so a new listener knows who you are before they press play.</p>
+        <a class="btn" href="#music">Listen now</a>
+      </div>
+      <figure class="portrait">
+        <span class="portrait-fallback" aria-hidden="true">AVJ</span>
+        <img src="images/avj.jpg" alt="Portrait of the artist" onerror="this.remove()">
+      </figure>
     </div>
   </section>
 
-  <section class="tracks" aria-label="Tracks">
-    <ol id="list"></ol>
-    <p id="empty" class="empty" hidden>No tracks yet. Add songs to songs.json to see them here.</p>
+  <section id="music" class="music">
+    <div class="music-inner">
+      <h2>My music</h2>
+      <p class="music-intro">Press play on any song below. Tracks open in the Google Drive player.</p>
+      <div id="songs" class="songs"></div>
+      <p id="empty" class="empty" hidden>No songs yet. Add them to songs.json to see them here.</p>
+    </div>
   </section>
 </main>
-<audio id="audio" preload="metadata"></audio>
+
+<footer class="foot">
+  <p>&copy; <span id="year"></span> AVJmusic. All rights reserved.</p>
+</footer>
+
 <script src="script.js"></script>
 </body>
 </html>

@@ -3,8 +3,14 @@
     "title": "First Song",
     "album": "Debut EP",
     "year": "2026",
-    "driveId": "1jyNJvT0GIoeAVhDSMavDMlK0MdvPw1Ud",
+    "driveId": "PASTE_FILE_ID_HERE",
+    "cover": ""
+  },
+  {
+    "title": "Second Song",
+    "album": "Debut EP",
+    "year": "2026",
+    "driveId": "PASTE_FILE_ID_HERE",
     "cover": ""
   }
-
 ]
