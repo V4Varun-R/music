@@ -43,7 +43,7 @@ a{color:inherit}
 .music-inner{max-width:1100px;margin:0 auto}
 .music h2{font-family:"Syne",sans-serif;font-weight:800;font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.02em;line-height:1.1}
 .music-intro{color:var(--muted);margin:12px 0 36px}
-.songs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.songs{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:20px}
 .song{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:14px}
 .song-head{display:flex;gap:14px;align-items:center}
 .cover{width:56px;height:56px;border-radius:12px;flex:none;background:var(--navy) center/cover;display:grid;place-items:center;
