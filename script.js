@@ -3,9 +3,13 @@ const $ = id => document.getElementById(id);
 const listEl = $('list'), playBtn = $('play'), seek = $('seek'), disc = $('disc');
 let tracks = [], index = 0;
 
-const driveDirect = id => `https://drive.google.com/uc?export=download&id=${id}`;
+const driveUrls = id => [
+  `https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`,
+  `https://drive.google.com/uc?export=download&id=${id}`
+];
+let attempt = 0, wantPlay = false;
 const drivePreview = id => `https://drive.google.com/file/d/${id}/preview`;
-const srcFor = t => t.driveId ? driveDirect(t.driveId) : t.url;
+const srcFor = t => t.driveId ? driveUrls(t.driveId)[0] : t.url;
 
 function hideFallback() { $('fallback').hidden = true; $('driveFrame').src = 'about:blank'; }
 function showFallback(t) {
@@ -52,6 +56,7 @@ function load(i) {
   index = (i + tracks.length) % tracks.length;
   const t = tracks[index];
   hideFallback();
+  attempt = 0; wantPlay = false;
   audio.src = srcFor(t);
   $('nowTitle').textContent = t.title;
   $('nowMeta').textContent = [t.album, t.year].filter(Boolean).join(', ');
@@ -65,7 +70,7 @@ function load(i) {
   }
 }
 
-function play() { audio.play().catch(() => {}); }
+function play() { wantPlay = true; audio.play().catch(() => {}); }
 function toggle() { audio.paused ? play() : audio.pause(); }
 
 playBtn.addEventListener('click', toggle);
@@ -84,7 +89,11 @@ audio.addEventListener('timeupdate', () => {
 });
 audio.addEventListener('error', () => {
   const t = tracks[index];
-  if (t && t.driveId) {
+  if (t && t.driveId && attempt < driveUrls(t.driveId).length - 1) {
+    attempt++;
+    audio.src = driveUrls(t.driveId)[attempt];
+    if (wantPlay) play();
+  } else if (t && t.driveId) {
     $('nowMeta').textContent = 'Playing through the Google Drive player.';
     showFallback(t);
   } else {
