@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Music</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="layout">
+  <section class="player" aria-label="Now playing">
+    <h1 class="artist">Your Name</h1>
+    <div class="disc" id="disc" aria-hidden="true"><div class="disc-label" id="discLabel"></div></div>
+    <p class="now-title" id="nowTitle">Loading…</p>
+    <p class="now-meta" id="nowMeta"></p>
+    <input type="range" id="seek" min="0" max="100" value="0" step="0.1" aria-label="Seek">
+    <div class="times"><span id="cur">0:00</span><span id="dur">0:00</span></div>
+    <div class="controls">
+      <button id="prev" aria-label="Previous track">Prev</button>
+      <button id="play" class="primary" aria-label="Play">Play</button>
+      <button id="next" aria-label="Next track">Next</button>
+    </div>
+    <div class="fallback" id="fallback" hidden>
+      <p class="fallback-note">Direct playback was blocked by Google Drive. Use this player instead:</p>
+      <iframe id="driveFrame" title="Google Drive audio player" allow="autoplay"></iframe>
+    </div>
+  </section>
+
+  <section class="tracks" aria-label="Tracks">
+    <ol id="list"></ol>
+    <p id="empty" class="empty" hidden>No tracks yet. Add songs to songs.json to see them here.</p>
+  </section>
+</main>
+<audio id="audio" preload="metadata"></audio>
+<script src="script.js"></script>
+</body>
+</html>
